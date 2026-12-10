@@ -10,13 +10,13 @@ The data come from the public L.O.O.P. dataset on Zenodo (Santuz et al., doi: 10
 
 | Step | Where | What it does | Output |
 |---|---|---|---|
-| 1 | Python, `preprocessing/gravdiff_preprocessing.py` | Strict three-gravity matching (8 participants, 10 sets, 1,651 intervals); channel QC (LEAD_LEFT_GM excluded, 11 channels); 50 Hz high-pass, rectification, 20 Hz low-pass (second-order Butterworth, zero-phase); segmentation and resampling to 256 points; 8 LOSO folds with z-scoring from training participants only | `GravDiff_Colab_Export.zip` |
+| 1 | Python, `gravdiff_preprocessing.py` | Strict three-gravity matching (8 participants, 10 sets, 1,651 intervals); channel QC (LEAD_LEFT_GM excluded, 11 channels); 50 Hz high-pass, rectification, 20 Hz low-pass (second-order Butterworth, zero-phase); segmentation and resampling to 256 points; 8 LOSO folds with z-scoring from training participants only | `GravDiff_Colab_Export.zip` |
 | 2 | Google Colab, `GravityDiff_EMG_Colab.ipynb` | Trains the diffusion model in each fold, generates the 0.38 g intervals, evaluates against the baselines and runs the statistics | `GravDiff_Final_Results/` |
 
-The original preprocessing was run in R 4.5.1. `preprocessing/gravdiff_preprocessing.py` is a Python version of the same steps that reproduces the original `GravDiff_Colab_Export.zip`: identical recordings, intervals, interval IDs and folds, with array values matching to within 10⁻¹¹. It needs only NumPy, pandas and SciPy (the `.RData` file is read by `preprocessing/rparse.py`, so R is not required):
+The original preprocessing was run in R 4.5.1. `gravdiff_preprocessing.py` is a Python version of the same steps that reproduces the original `GravDiff_Colab_Export.zip`: identical recordings, intervals, interval IDs and folds, with array values matching to within 10⁻¹¹. It needs only NumPy, pandas and SciPy (the `.RData` file is read by `rparse.py`, so R is not required):
 
 ```
-python preprocessing/gravdiff_preprocessing.py human_RAW_DATA.RData
+python gravdiff_preprocessing.py human_RAW_DATA.RData
 ```
 
 ## Reproducing the main table
